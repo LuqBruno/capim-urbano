@@ -11,14 +11,10 @@ interface Props {
   descricao?: string;
   /** Inclui as tags Open Graph (páginas do site institucional). */
   og?: boolean;
-  /** Valor de data-page: o script da página usa para saber o que montar. */
-  pagina?: string;
   /** Chave do item do menu marcado como página atual. */
   atual?: string;
   /** Mensagem inicial do WhatsApp no rodapé. */
   whatsapp?: string;
-  /** Administração: cabeçalho simples, sem rodapé, sem animações e fora dos buscadores. */
-  admin?: boolean;
   /** Home: liga a entrada "o ateliê desperta" (uma vez por sessão de navegação, nunca com menos movimento). */
   desperta?: boolean;
   /** Página de erro 404: serve em qualquer caminho, então fixa a base dos links relativos e sai dos buscadores. */
@@ -26,7 +22,7 @@ interface Props {
   lingua?: string;
   arquivo?: string;
 }
-const { titulo, descricao, og = false, pagina, atual, whatsapp = '', admin = false, erro404 = false, desperta = false, arquivo = 'index.html' } = Astro.props;
+const { titulo, descricao, og = false, atual, whatsapp = '', erro404 = false, desperta = false, arquivo = 'index.html' } = Astro.props;
 const lingua = linguaValida(Astro.props.lingua);
 const t = siteDe(lingua);
 const r = raizDe(lingua);
@@ -34,7 +30,7 @@ const r = raizDe(lingua);
 // Endereços absolutos (compartilhamento e buscadores) só existem na publicação, quando SITE_URL está definido.
 const raiz = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const absoluta = (caminho: string) => (Astro.site ? new URL(raiz + caminho, Astro.site).href : caminho);
-const traduzida = !admin && !erro404;
+const traduzida = !erro404;
 const canonica = Astro.site && traduzida
   ? new URL(Astro.url.pathname.replace(/index\.html$/, ''), Astro.site).href
   : undefined;
@@ -49,7 +45,7 @@ const alternativas = Astro.site && traduzida ? LINGUAS.map((l) => ({ l, href: en
   {erro404 && <base href={raiz} />}
   <title>{titulo}</title>
   {descricao && <meta name="description" content={descricao} />}
-  {(admin || erro404) && <meta name="robots" content="noindex, nofollow" />}
+  {erro404 && <meta name="robots" content="noindex, nofollow" />}
   {canonica && <link rel="canonical" href={canonica} />}
   {alternativas.map((a) => <link rel="alternate" hreflang={a.l} href={a.href} />)}
   {alternativas.length > 0 && <link rel="alternate" hreflang="x-default" href={enderecoEm(LINGUA_PADRAO)} />}
@@ -69,29 +65,18 @@ const alternativas = Astro.site && traduzida ? LINGUAS.map((l) => ({ l, href: en
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Allura&family=Montserrat:ital,wght@0,300..700;1,300..500&display=swap" rel="stylesheet">
-  {!admin && <script is:inline>document.documentElement.classList.add('js')</script>}
+  <script is:inline>document.documentElement.classList.add('js')</script>
   {desperta && <script is:inline>(function(){try{var d=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.getItem('capim-desperta'))return;sessionStorage.setItem('capim-desperta','1');d.classList.add('desperta');setTimeout(function(){d.classList.remove('desperta')},2600)}catch(e){}})()</script>}
   {desperta && <link rel="preload" as="image" href={r + 'imagens/web/capim1.webp'} fetchpriority="high" />}
 </head>
-<body data-page={pagina}>
+<body>
   <a class="absolute -top-[60px] left-3 z-200 rounded-sm bg-ink px-4 py-[10px] text-white no-underline transition-[top] duration-200 focus:top-3" href="#conteudo">{t.comum.pular}</a>
-  {admin ? (
-    <header class="site-header">
-      <div class="wrap flex h-[78px] items-center justify-between gap-6">
-        <a class="brand-mark" href="index.html" aria-label={t.comum.inicioRotulo}><img src="imagens/marca/logo-sobre-papel.webp" alt="" width="708" height="459"></a>
-        <nav class="site-nav" aria-label="Navegação"><a href="catalogo.html">Ver catálogo</a></nav>
-      </div>
-    </header>
-  ) : (
-    <>
-      <div class="scroll-progress" aria-hidden="true"></div>
-      <Header atual={atual} lingua={lingua} arquivo={arquivo} />
-    </>
-  )}
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <Header atual={atual} lingua={lingua} arquivo={arquivo} />
   <main id="conteudo">
     <slot />
   </main>
-  {!admin && <Footer whatsapp={whatsapp} lingua={lingua} />}
-  {!admin && <script>import '../scripts/site.js';</script>}
+  <Footer whatsapp={whatsapp} lingua={lingua} />
+  <script>import '../scripts/site.js';</script>
 </body>
 </html>

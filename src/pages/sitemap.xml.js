@@ -1,9 +1,7 @@
-// Sitemap gerado no build. Fora a administração e a página 404, são as páginas públicas do site, nas três línguas.
-// produto.html e pedido.html dependem de parâmetros (?id=, ?produto=), por isso ficam de fora.
+// Sitemap gerado no build: as páginas públicas do site (fora a 404), nas três línguas.
 import { LINGUAS, LINGUA_PADRAO, pastaDaLingua } from '../i18n/interface.js';
 
-const PAGINAS = ['', 'catalogo.html', 'servicos.html', 'arranjos-e-presentes.html', 'assinatura-floral.html',
-  'eternizacao-de-flores.html', 'oficinas-florais.html', 'contato.html'];
+const PAGINAS = ['', 'servicos.html', 'assinatura-floral.html', 'eternizacao-de-flores.html', 'oficinas-florais.html', 'contato.html'];
 
 export function GET({ site }) {
   const raiz = import.meta.env.BASE_URL.replace(/\/?$/, '/');

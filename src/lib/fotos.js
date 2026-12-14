@@ -1,6 +1,5 @@
-/* Fotos com versão menor (640px de largura) em public/imagens/web/<nome>-640.webp.
-   São as fotos da curadoria de 16/11/2026; as mais antigas só têm o tamanho único. */
-const COM_MENOR = /^(eternizacao|oficinas|presentes)-[a-z0-9-]+\.webp$/;
+/* Fotos com versão menor (640px de largura) em public/imagens/web/<nome>-640.webp: todas as fotos, menos o logo. */
+const COM_MENOR = /^(eternizacao|oficinas?|presentes|capim\d|juliana)[a-z0-9-]*\.webp$/;
 
 export const menor = (arquivo) => (COM_MENOR.test(arquivo) ? arquivo.replace(/\.webp$/, '-640.webp') : arquivo);
 

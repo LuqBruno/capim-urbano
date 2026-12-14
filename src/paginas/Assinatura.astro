@@ -1,34 +1,107 @@
 ---
+// Assinatura floral: conteúdo do material oficial do ateliê (conceito, calendário de cores, etapas, troca mensal, cuidados e planos).
 import Base from '../layouts/Base.astro';
 import Topo from '../components/Topo.astro';
 import Migalhas from '../components/Migalhas.astro';
 import Passos from '../components/Passos.astro';
 import Chamada from '../components/Chamada.astro';
+import Icone from '../components/Icone.astro';
 import { linguaValida } from '../i18n/interface.js';
 import { siteDe } from '../i18n/site.js';
 import { fonte, foco } from '../lib/fotos.js';
-import { raizDe } from '../i18n/rotas.js';
+import { raizDe, linkWhatsApp } from '../i18n/rotas.js';
 const lingua = linguaValida(Astro.props.lingua);
 const s = siteDe(lingua);
 const t = s.assinatura;
 const c = s.comum;
 const r = raizDe(lingua);
+// Tons das campanhas do calendário (Setembro Amarelo, Outubro Rosa, Novembro Azul), suavizados para a paleta do site.
+const tons = ['#d9ae45', '#d99aa8', '#6f8db3'];
+const troca = [['presentes-arranjo-vinho.webp', 1086, 1448, '50% 60%'], ['oficina-arranjo-vaso.webp', 1080, 1350, '40% 62%']];
 ---
 <Base titulo={t.titulo} descricao={t.descricao} og atual="assinatura" whatsapp={c.whatsapp.assinatura} lingua={lingua} arquivo="assinatura-floral.html">
   <Topo titulo={t.h1} nota={t.nota}>
     <Migalhas slot="migalhas" atual={c.servicos.assinatura} lingua={lingua} />
-    <figure class="page-banner reveal-img mt-[clamp(40px,6vw,72px)]"><img src={r + 'imagens/web/capim1.webp'} alt={t.bannerAlt} width="1600" height="1066" fetchpriority="high"></figure>
+    <a slot="nota" class="text-link mt-2" href="#planos">{t.verPlanos} <Icone nome="seta" /></a>
+    <figure class="page-banner reveal-img mt-[clamp(32px,6vw,72px)]"><img src={r + 'imagens/web/capim1.webp'} {...fonte(r, 'capim1.webp', 1600, '(max-width: 1240px) 92vw, 1240px')} alt={t.bannerAlt} width="1600" height="1066" fetchpriority="high"></figure>
   </Topo>
-  <section class="section">
-    <div class="wrap grid grid-cols-2 items-center gap-[clamp(32px,7vw,112px)] max-820:grid-cols-1">
-      <figure class="split-media reveal-img"><img src={r + 'imagens/web/presentes-garrafinha-alegria.webp'} {...fonte(r, 'presentes-garrafinha-alegria.webp', 1086, '(max-width: 820px) 92vw, 44vw')} alt={t.fotoAlt} width="1086" height="1448" loading="lazy" style={foco('50% 92%', '50% 92%')}></figure>
-      <div class="reveal [&_p]:max-w-[34rem] [&_p]:text-muted">
-        <h2 set:html={t.h2} />
-        {t.texto.map((p) => <p>{p}</p>)}
-        <ul class="chips">{t.chips.map((x) => <li>{x}</li>)}</ul>
+
+  <section class="section pt-[clamp(24px,4vw,56px)]">
+    <div class="wrap grid grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] items-center gap-[clamp(32px,7vw,112px)] max-820:grid-cols-1">
+      <figure class="split-media arco reveal-img"><img src={r + 'imagens/web/capim2.webp'} {...fonte(r, 'capim2.webp', 1600, '(max-width: 820px) 92vw, 40vw')} alt={t.conceitoAlt} width="1600" height="2400" loading="lazy" style={foco('50% 55%', '50% 50%')}></figure>
+      <div class="reveal [&_p]:max-w-[34rem]">
+        <h2 set:html={t.conceitoTitulo} />
+        {t.conceitoTexto.map((p) => <p class="text-muted">{p}</p>)}
+        <p class="assinatura-destaque">{t.conceitoDestaque}</p>
       </div>
     </div>
   </section>
+
+  <section class="section pt-0" aria-labelledby="calendario-titulo">
+    <div class="wrap">
+      <div class="reveal mb-[clamp(32px,4vw,56px)] grid grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] items-end gap-x-[clamp(32px,6vw,96px)] gap-y-2 max-820:grid-cols-1">
+        <h2 id="calendario-titulo" class="mb-0" set:html={t.calendarioTitulo} />
+        <p class="lead mb-[6px]">{t.calendarioTexto}</p>
+      </div>
+      <ul class="meses" aria-label={t.calendarioRotulo}>
+        {t.meses.map(([mes, cor], i) => <li class="reveal" style={`--cor:${tons[i]};--d:${i * 90}ms`}><span class="meses-tom" aria-hidden="true"></span><strong>{mes}</strong><span>{cor}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
   <Passos titulo={t.passosTitulo} passos={t.passos} />
+
+  <section class="section pt-0" aria-labelledby="troca-titulo">
+    <div class="wrap grid grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] items-center gap-[clamp(32px,7vw,112px)] max-820:grid-cols-1">
+      <div class="reveal [&_p]:max-w-[30rem]">
+        <h2 id="troca-titulo" set:html={t.trocaTitulo} />
+        <p class="text-muted">{t.trocaTexto}</p>
+        <p class="troca-medida">{t.trocaMedida}</p>
+      </div>
+      <div class="troca">
+        {troca.map(([arquivo, largura, altura, posicao], i) => (
+          <figure class="reveal-img" style={i ? '--d:160ms' : undefined}>
+            <img src={r + 'imagens/web/' + arquivo} {...fonte(r, arquivo, largura, '(max-width: 820px) 46vw, 26vw')} alt={t.trocaAlts[i]} width={largura} height={altura} loading="lazy" style={`object-position:${posicao}`}>
+            <figcaption>{i ? t.trocaNova : t.trocaAnterior}</figcaption>
+          </figure>
+        ))}
+        <span class="troca-seta" aria-hidden="true"><Icone nome="seta" /></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="cuidados section" aria-labelledby="cuidados-titulo">
+    <div class="wrap grid grid-cols-2 items-start gap-[clamp(32px,7vw,112px)] max-820:grid-cols-1">
+      <div class="reveal">
+        <h2 id="cuidados-titulo" set:html={t.cuidadosTitulo} />
+        <p class="max-w-[30rem]">{t.cuidadosTexto}</p>
+      </div>
+      <div class="reveal" style="--d:120ms">
+        <p class="cuidados-rotulo">{t.cuidadosRotulo}</p>
+        <ul class="cuidados-lista">{t.cuidados.map((x) => <li>{x}</li>)}</ul>
+        <p class="cuidados-fecho">{t.cuidadosFecho}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="planos" aria-labelledby="planos-titulo">
+    <div class="wrap">
+      <div class="reveal mb-[clamp(32px,4vw,56px)] text-center">
+        <h2 id="planos-titulo" class="mx-auto" set:html={t.planosTitulo} />
+        <p class="mx-auto mb-0 max-w-[34rem] text-muted">{t.planosContrato}</p>
+      </div>
+      <ul class="planos">
+        {t.planos.map(([nome, descricao, valor, mensagem], i) => (
+          <li class="reveal" style={`--d:${i * 90}ms`}>
+            <h3>{nome}</h3>
+            <p class="planos-descricao">{descricao}</p>
+            <p class="planos-valor"><span>{t.planosValor}</span><strong>{valor}</strong></p>
+            <a class="button button-dark" href={linkWhatsApp(mensagem)} target="_blank" rel="noopener"><Icone nome="whatsapp" /> {t.planosEscolher}<span class="sr-only">: {nome}</span></a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <Chamada titulo={t.ctaTitulo} texto={t.ctaLead} botao={t.ctaBotao} mensagem={c.whatsapp.assinatura} lingua={lingua} />
 </Base>

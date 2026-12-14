@@ -54,7 +54,7 @@ const formatos = [['oficina-arranjo-180.webp', 1350, 1800], ['oficina-guirlanda.
   <Passos titulo={t.passosTitulo} passos={t.passos} nota={t.passosNota} />
   <section class="section pt-0">
     <div class="wrap grid grid-cols-2 items-center gap-[clamp(32px,7vw,112px)] max-820:grid-cols-1">
-      <figure class="split-media reveal-img"><img src={r + 'imagens/web/juliana-luque-oficina.webp'} alt={t.conduzAlt} width="1200" height="1800" loading="lazy"></figure>
+      <figure class="split-media reveal-img"><img src={r + 'imagens/web/juliana-luque-oficina.webp'} {...fonte(r, 'juliana-luque-oficina.webp', 1200, '(max-width: 820px) 92vw, 44vw')} alt={t.conduzAlt} width="1200" height="1800" loading="lazy"></figure>
       <div class="reveal [&_p]:max-w-[34rem] [&_p]:text-muted">
         <h2 set:html={t.conduzTitulo} />
         {t.conduzTexto.map((p) => <p>{p}</p>)}

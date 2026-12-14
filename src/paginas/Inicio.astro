@@ -21,10 +21,8 @@ const sv = t.servicos;
 const servicos = [
   { chave: 'assinatura', href: 'assinatura-floral.html', foto: ['presentes-garrafinha-alegria.webp', 1086, 1448, '50% 92%', '50% 92%'] },
   { chave: 'eternizacao', href: 'eternizacao-de-flores.html', foto: ['eternizacao-principal.webp', 1200, 1600, '48% 68%', '48% 72%'] },
-  { chave: 'oficinas', href: 'oficinas-florais.html', foto: ['oficinas-mesa-criativa.webp', 900, 1600, '50% 42%', '50% 36%'] },
-  { chave: 'arranjos', href: 'arranjos-e-presentes.html' }
+  { chave: 'oficinas', href: 'oficinas-florais.html', foto: ['oficinas-mesa-criativa.webp', 900, 1600, '50% 42%', '50% 36%'] }
 ];
-const presentes = [['presentes-box-afeto.webp', 1086, 1448], ['presentes-buque-petit.webp', 1086, 1448], ['presentes-arranjo-vinho.webp', 1086, 1448]];
 ---
 <Base titulo={t.titulo} descricao={t.descricao} og desperta atual="inicio" whatsapp={c.whatsapp.servico} lingua={lingua} arquivo="index.html">
   <section class="hero-cena" data-hero aria-labelledby="hero-titulo">
@@ -50,7 +48,7 @@ const presentes = [['presentes-box-afeto.webp', 1086, 1448], ['presentes-buque-p
 
   <section class="section relative pt-[clamp(48px,6vw,88px)] text-center">
     <div class="wrap reveal">
-      <img class="sprig" src={r + 'imagens/botanico-02.png'} alt="" aria-hidden="true" width="74" height="99" loading="lazy">
+      <img class="sprig" src={r + 'imagens/botanico-02.png'} alt="" aria-hidden="true" width="59" height="99" loading="lazy">
       <p class="quote" set:html={t.manifesto} />
       <p class="mt-[34px] mb-0 text-[.95rem] text-muted">{t.fundadora}</p>
     </div>
@@ -68,13 +66,7 @@ const presentes = [['presentes-box-afeto.webp', 1086, 1448], ['presentes-buque-p
         const lado = i % 2 ? 'order-2 max-820:order-none' : '';
         return (
           <article class:list={['service grid grid-cols-2 items-center gap-[clamp(32px,7vw,112px)] py-[clamp(32px,4.6vw,64px)] max-820:grid-cols-1', i > 0 && 'border-t border-line']}>
-            {foto ? (
-              <figure class:list={['service-media reveal-img', lado]}><img src={r + 'imagens/web/' + foto[0]} {...fonte(r, foto[0], foto[1], '(max-width: 820px) 92vw, 44vw')} alt={d.alt} width={foto[1]} height={foto[2]} loading="lazy" style={foco(foto[3], foto[4])}></figure>
-            ) : (
-              <div class:list={['gift-strip gift-strip-pecas service-media rounded-none bg-transparent shadow-none', lado]}>
-                {presentes.map(([arquivo, largura, altura], j) => <figure class="reveal-img" style={j === 1 ? '--d:120ms' : undefined}><img src={r + 'imagens/web/' + arquivo} {...fonte(r, arquivo, largura, '(max-width: 820px) 92vw, 16vw')} alt={d.alts[j]} width={largura} height={altura} loading="lazy"></figure>)}
-              </div>
-            )}
+            <figure class:list={['service-media reveal-img', lado]}><img src={r + 'imagens/web/' + foto[0]} {...fonte(r, foto[0], foto[1], '(max-width: 820px) 92vw, 44vw')} alt={d.alt} width={foto[1]} height={foto[2]} loading="lazy" style={foco(foto[3], foto[4])}></figure>
             <div class="reveal max-w-[31rem]">
               <p class="mt-0 mb-[18px] font-serif text-[1.25rem] text-olive italic">{d.para}</p>
               <h3 class="text-[clamp(2.3rem,4vw,3.4rem)] leading-[1.02]">{c.servicos[chave]}</h3>
@@ -91,7 +83,7 @@ const presentes = [['presentes-box-afeto.webp', 1086, 1448], ['presentes-buque-p
   <section class="night section">
     <img class="night-sprig" src={r + 'imagens/botanico-01.png'} alt="" aria-hidden="true" width="260" height="347" loading="lazy">
     <div class="wrap grid grid-cols-[minmax(0,.8fr)_minmax(0,1fr)] items-center gap-[clamp(36px,7vw,110px)] max-820:grid-cols-1">
-      <figure class="atelier-photo reveal-img"><img src={r + 'imagens/web/juliana-luque-oficina.webp'} alt={t.atelieAlt} width="1200" height="1800" loading="lazy"></figure>
+      <figure class="atelier-photo reveal-img"><img src={r + 'imagens/web/juliana-luque-oficina.webp'} {...fonte(r, 'juliana-luque-oficina.webp', 1200, '(max-width: 820px) 92vw, 40vw')} alt={t.atelieAlt} width="1200" height="1800" loading="lazy"></figure>
       <div class="reveal [&_p]:max-w-[33rem]">
         <h2 set:html={t.atelieTitulo} />
         {t.atelieTexto.map((p) => <p>{p}</p>)}
